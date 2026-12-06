@@ -25,8 +25,11 @@ if (sentence.includes("\n") || sentence.includes("\r")) {
   console.error("The entry must stay on a single line.");
   process.exit(1);
 }
-if (sentence.length > 280) {
-  console.error(`The entry is ${sentence.length} characters, over the 280 limit.`);
+// Count characters by code point, not UTF-16 code units, so emoji and
+// other astral-plane characters count as one character each.
+const charCount = [...sentence].length;
+if (charCount > 280) {
+  console.error(`The entry is ${charCount} characters, over the 280 limit.`);
   process.exit(1);
 }
 
@@ -36,4 +39,4 @@ mkdirSync(targetDir, { recursive: true });
 
 const targetPath = join(targetDir, "entry.txt");
 writeFileSync(targetPath, sentence, "utf8");
-console.log(`Wrote ${sentence.length} characters to ${targetPath}`);
+console.log(`Wrote ${charCount} characters to ${targetPath}`);
