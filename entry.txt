@@ -1,0 +1,1 @@
+Please split PR #4821's 2,847-line rewrite of billing/invoice.ts into 47 tiny PRs, restore the parseLegacyInvoice() fallback you deleted on line 12, and rebase it onto release/2026.12 before standup in 20 minutes.
